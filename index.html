@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الجودة | الجامعة الألمانية الدولية – عدن</title>
+
+  <!-- خطوط عربية واضحة وعريضة للعرض الأكاديمي والشاشات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#060E1F',
+            navyBase: '#0B1936',
+            navyPanel: '#10244D',
+            navyCard: '#142C5C',
+            whitePure: '#FFFFFF',
+            whiteSoft: '#E8EEF8',
+            goldWarm: '#E5B84B',
+            goldBright: '#F4CE6A',
+          },
+          borderRadius: {
+            'acad-sm': '8px',
+            'acad-md': '10px',
+            'acad-lg': '12px',
+            'acad-xl': '14px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ضبط الهوية الأكاديمية الرسمية وحواف منظمة (8px - 14px) */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #060E1F;
+      color: #FFFFFF;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* شبكة هندسية أكاديمية دقيقة ومنظمة */
+    .academic-grid {
+      background-image:
+        linear-gradient(to right, rgba(229, 184, 75, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 184, 75, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* حاوية أكاديمية رسمية ذات حواف منظمة وإطار ذهبي دقيق */
+    .acad-frame {
+      background-color: #0B1936;
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    /* بطاقة فرعية رسمية */
+    .acad-box {
+      background-color: #10244D;
+      border: 1px solid rgba(232, 238, 248, 0.16);
+      border-radius: 10px;
+    }
+
+    /* زر خيار إجابة رسمي عالي الوضوح */
+    .choice-btn {
+      background-color: #10244D;
+      border: 1.5px solid rgba(232, 238, 248, 0.2);
+      border-radius: 10px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: #142C5C;
+      border-color: #E5B84B;
+      transform: translateX(-3px);
+    }
+
+    .choice-btn:focus-visible {
+      outline: 2px solid #F4CE6A;
+      outline-offset: 2px;
+    }
+
+    /* حالات الإجابة بعد الاختيار مع تباين واضح للغاية */
+    .choice-correct {
+      background-color: #0B3B2E !important;
+      border-color: #34D399 !important;
+    }
+
+    .choice-wrong {
+      background-color: #3D121D !important;
+      border-color: #F87171 !important;
+    }
+
+    .choice-muted {
+      opacity: 0.55;
+    }
+
+    /* حركة ظهور هادئة ومنضبطة */
+    @keyframes fadeInStructured {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-structured {
+      animation: fadeInStructured 0.28s ease-out forwards;
+    }
+
+    /* نقاط عائمة عند كسب +25 */
+    @keyframes risePoints {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-24px); }
+    }
+
+    .points-delta {
+      animation: risePoints 0.9s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="academic-grid flex flex-col justify-between selection:bg-goldWarm selection:text-navyDeep">
+
+  <!-- الشريط العلوي الرسمي للجامعة والكلية -->
+  <header class="w-full bg-navyBase border-b-2 border-goldWarm/60 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+
+      <!-- هوية الجامعة والكلية -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-acad-md bg-navyPanel border border-goldWarm flex items-center justify-center flex-shrink-0">
+          <!-- شعار أكاديمي هندسي -->
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-goldBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3L2 8l10 5 10-5-10-5z" />
+            <path d="M2 13l10 5 10-5" />
+            <path d="M2 18l10 5 10-5" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-base sm:text-xl font-black text-whitePure tracking-normal">
+            الجامعة الألمانية الدولية – عدن
+          </h1>
+          <p class="text-xs sm:text-sm font-bold text-goldBright">
+            كلية العلوم الإدارية والإنسانية
+          </p>
+        </div>
+      </div>
+
+      <!-- عنوان التحدي وزر التحكم بالصوت -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <span class="hidden sm:inline-block px-3 py-1 rounded-acad-sm bg-navyPanel border border-goldWarm/40 text-goldBright text-xs sm:text-sm font-extrabold">
+          تحدي الجودة
+        </span>
+
+        <button
+          type="button"
+          id="audioToggleBtn"
+          onclick="toggleAudio()"
+          aria-label="تفعيل أو كتم المؤثرات الصوتية"
+          title="تفعيل / كتم المؤثرات الصوتية"
+          class="px-3 py-2 rounded-acad-sm bg-navyPanel hover:bg-navyCard border border-goldWarm/45 text-whitePure hover:text-goldBright transition-colors flex items-center gap-2 text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          <svg id="iconSoundOn" class="w-5 h-5 text-goldBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="iconSoundOff" class="w-5 h-5 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <span id="audioStatusLabel" class="hidden md:inline">الصوت مفعل</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي للتطبيق -->
+  <main class="flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
+    <div class="w-full max-w-4xl">
+
+      <!-- ==================== 1. شاشة البداية الترحيبية ==================== -->
+      <section id="startScreen" class="acad-frame p-6 sm:p-10 animate-structured">
+        <div class="border-r-4 border-goldWarm pr-4 sm:pr-5 mb-6">
+          <p class="text-xs sm:text-sm font-extrabold text-goldBright uppercase tracking-wide mb-1">
+            برنامج التقييم الذاتي للسلوك والممارسة الجامعية
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-black text-whitePure">
+            تحدي الجودة
+          </h2>
+        </div>
+
+        <p class="text-whiteSoft text-base sm:text-lg font-medium mb-6 max-w-3xl">
+          اختبر ممارساتك اليومية داخل الحرم الجامعي عبر أربعة مقاييس أساسية: الوعي البيئي، الجودة الذاتية، جودة التفاصيل والنظافة، وثقافة الجودة الشاملة (TQM).
+        </p>
+
+        <!-- بطاقات المقاييس ونظام النقاط بهيكلة واضحة -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7">
+          <div class="acad-box p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-extrabold text-goldBright mb-2.5">
+              المقاييس الأربعة للتحدي
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-whitePure font-semibold">
+              <li>1. مقياس الوعي البيئي</li>
+              <li>2. مقياس الجودة الذاتية (الشخصية)</li>
+              <li>3. مقياس جودة التفاصيل والنظافة</li>
+              <li>4. مقياس ثقافة الجودة الشاملة (TQM)</li>
+            </ul>
+          </div>
+
+          <div class="acad-box p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-extrabold text-goldBright mb-2.5">
+              نظام النقاط والتقدير
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-whiteSoft font-medium">
+              <li>• كل إجابة صحيحة = <strong class="text-whitePure">25 نقطة</strong> (المجموع 100 نقطة)</li>
+              <li>• <strong class="text-goldBright">100%:</strong> سفير الجودة في الجامعة</li>
+              <li>• <strong class="text-goldBright">75%:</strong> جودتك عالية وتقترب من الكمال</li>
+              <li>• <strong class="text-goldBright">50% فأقل:</strong> تحتاج إلى تحديث سريع لنظام الجودة لديك!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- حقل اختياري لاسم المشارك -->
+        <div class="mb-7 max-w-xl">
+          <label for="participantNameInput" class="block text-sm sm:text-base font-bold text-whitePure mb-2">
+            اسم المشارك <span class="text-whiteSoft font-normal text-xs sm:text-sm">(اختياري)</span>
+          </label>
+          <input
+            type="text"
+            id="participantNameInput"
+            maxlength="40"
+            placeholder="أدخل اسمك هنا (أو اتركه فارغاً)"
+            onkeydown="if (event.key === 'Enter') beginChallenge();"
+            class="w-full px-4 py-3 rounded-acad-md bg-navyDeep text-whitePure placeholder-whiteSoft/50 border border-goldWarm/45 focus:border-goldBright focus:outline-none text-base font-semibold"
+          />
+        </div>
+
+        <!-- زر بدء التحدي -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-whiteSoft/15">
+          <span class="text-xs sm:text-sm text-whiteSoft font-medium">
+            4 أسئلة • تغذية راجعة فورية • تقييم شامل
+          </span>
+
+          <button
+            type="button"
+            onclick="beginChallenge()"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-acad-md bg-goldWarm hover:bg-goldBright text-navyDeep font-black text-base sm:text-lg transition-colors cursor-pointer"
+          >
+            ابدأ التحدي
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 2. شاشة الأسئلة التفاعلية ==================== -->
+      <section id="quizSection" class="hidden acad-frame p-5 sm:p-9">
+
+        <!-- شريط الحالة العلوي: رقم السؤال والنقاط -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-whiteSoft/15">
+          <div class="flex items-center gap-3">
+            <span id="stepBadge" class="px-3.5 py-1.5 rounded-acad-sm bg-navyPanel border border-goldWarm/50 text-goldBright font-extrabold text-sm sm:text-base">
+              السؤال 1 من 4
+            </span>
+          </div>
+
+          <div class="relative flex items-center gap-2 px-4 py-1.5 rounded-acad-sm bg-navyPanel border border-goldWarm/50">
+            <span class="text-whiteSoft text-sm font-bold">النقاط:</span>
+            <span id="currentScoreText" class="text-goldBright font-black text-lg sm:text-xl">0</span>
+            <span class="text-whiteSoft text-xs sm:text-sm font-bold">/ 100</span>
+            <div id="pointsPopupHost" class="absolute -top-5 left-3 pointer-events-none"></div>
+          </div>
+        </div>
+
+        <!-- مؤشر التقدم الخطي -->
+        <div class="w-full h-2.5 bg-navyDeep rounded-acad-sm overflow-hidden border border-whiteSoft/15 mb-6">
+          <div
+            id="progressBarFill"
+            class="h-full bg-goldWarm transition-all duration-300 ease-out"
+            style="width: 25%;"
+          ></div>
+        </div>
+
+        <!-- محتوى السؤال الحالي -->
+        <div id="questionBlock" class="animate-structured">
+          <!-- عنوان المقياس -->
+          <div class="mb-3">
+            <span id="metricLabel" class="inline-block px-3.5 py-1 rounded-acad-sm bg-navyCard border border-goldWarm/60 text-goldBright font-extrabold text-sm sm:text-base">
+              <!-- يعبأ برمجياً -->
+            </span>
+          </div>
+
+          <!-- نص السؤال -->
+          <h2 id="questionPrompt" class="text-lg sm:text-2xl font-extrabold text-whitePure leading-relaxed mb-6">
+            <!-- يعبأ برمجياً -->
+          </h2>
+
+          <!-- خيارات الإجابة -->
+          <div id="choicesContainer" class="space-y-3 sm:space-y-3.5">
+            <!-- تعبأ برمجياً -->
+          </div>
+
+          <!-- صندوق التغذية الراجعة الفورية -->
+          <div id="feedbackPanel" class="hidden mt-6 p-4 sm:p-5 rounded-acad-md border">
+            <p id="feedbackHeading" class="font-black text-base sm:text-lg mb-1.5"></p>
+            <p id="feedbackDetail" class="text-whitePure text-sm sm:text-base font-medium leading-relaxed"></p>
+          </div>
+
+          <!-- زر الانتقال للسؤال التالي -->
+          <div id="nextActionRow" class="hidden mt-6 flex justify-end">
+            <button
+              type="button"
+              id="nextQuestionBtn"
+              onclick="goToNextStep()"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-acad-md bg-goldWarm hover:bg-goldBright text-navyDeep font-black text-base sm:text-lg transition-colors cursor-pointer"
+            >
+              السؤال التالي
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. شاشة النتيجة النهائية ==================== -->
+      <section id="resultSection" class="hidden acad-frame p-6 sm:p-10 animate-structured">
+
+        <!-- ترويسة بطاقة النتيجة -->
+        <div class="border-r-4 border-goldWarm pr-4 sm:pr-5 mb-6">
+          <p class="text-xs sm:text-sm font-extrabold text-goldBright mb-1">
+            تقرير نتيجة التحدي
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-black text-whitePure">
+            النتيجة النهائية — <span id="displayParticipantName" class="text-goldBright"></span>
+          </h2>
+        </div>
+
+        <!-- ملخص النقاط والنسبة واللقب المستحق -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+          <div class="acad-box p-4 sm:p-5 text-center">
+            <p class="text-xs sm:text-sm font-bold text-whiteSoft mb-1">مجموع النقاط</p>
+            <p class="text-3xl sm:text-4xl font-black text-goldBright">
+              <span id="finalPointsValue">0</span> <span class="text-base text-whitePure font-bold">/ 100</span>
+            </p>
+          </div>
+
+          <div class="acad-box p-4 sm:p-5 text-center">
+            <p class="text-xs sm:text-sm font-bold text-whiteSoft mb-1">النسبة المئوية</p>
+            <p id="finalPercentageValue" class="text-3xl sm:text-4xl font-black text-whitePure">
+              0%
+            </p>
+          </div>
+
+          <div class="acad-box p-4 sm:p-5 text-center border-goldWarm/50">
+            <p class="text-xs sm:text-sm font-bold text-whiteSoft mb-1">اللقب المستحق</p>
+            <p id="earnedRankTitle" class="text-lg sm:text-xl font-black text-goldBright leading-snug">
+              <!-- يعبأ برمجياً -->
+            </p>
+          </div>
+        </div>
+
+        <!-- رسالة التقدير التفصيلية -->
+        <div id="rankMessageBox" class="acad-box p-4 sm:p-5 mb-7 border-r-4 border-r-goldWarm">
+          <p id="earnedRankMessage" class="text-whitePure text-sm sm:text-base font-semibold leading-relaxed">
+            <!-- يعبأ برمجياً -->
+          </p>
+        </div>
+
+        <!-- تفصيل أداء كل مقياس من المقاييس الأربعة -->
+        <div class="mb-8">
+          <h3 class="text-base sm:text-lg font-extrabold text-goldBright mb-3.5">
+            تفصيل الأداء في كل مقياس
+          </h3>
+          <div id="metricsBreakdownList" class="space-y-3">
+            <!-- يعبأ برمجياً -->
+          </div>
+        </div>
+
+        <!-- زر إعادة التحدي -->
+        <div class="pt-4 border-t border-whiteSoft/15 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-xs sm:text-sm text-whiteSoft font-medium">
+            الجامعة الألمانية الدولية – عدن | كلية العلوم الإدارية والإنسانية
+          </span>
+
+          <button
+            type="button"
+            onclick="restartChallenge()"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-acad-md bg-goldWarm hover:bg-goldBright text-navyDeep font-black text-base sm:text-lg transition-colors cursor-pointer"
+          >
+            إعادة التحدي
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- التذييل السفلي الرسمي -->
+  <footer class="w-full bg-navyBase border-t border-goldWarm/30 py-3.5 px-4 text-center text-xs sm:text-sm text-whiteSoft">
+    <p>
+      الجامعة الألمانية الدولية – عدن | كلية العلوم الإدارية والإنسانية — <span class="text-goldBright font-bold">تحدي الجودة</span>
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * بيانات الأسئلة الأربعة المحددة بدقة دون تغيير في النصوص أو الإجابات الصحيحة
+     */
+    const qualityQuestions = [
+      {
+        number: 1,
+        metric: "1. مقياس الوعي البيئي",
+        question: "كنتَ آخر طالب يغادر القاعة الدراسية ولاحظتَ أن الأضواء والمكيف ما زالا يعملان، وهناك علبة ماء فارغة على إحدى الطاولات.. كيف تتصرف؟",
+        options: [
+          {
+            key: "أ",
+            text: "أغادر فوراً، فهناك عمال وموظفون مسؤولون عن القاعة.",
+            isCorrect: false
+          },
+          {
+            key: "ب",
+            text: "أطفئ الأضواء والمكيف وأضع العلبة في السلة؛ فالمحافظة على نظافة الجامعة ومواردها جزء من وعيي.",
+            isCorrect: true
+          },
+          {
+            key: "ج",
+            text: "أطفئ الأضواء فقط وأترك العلبة لأنني لستُ من رماها.",
+            isCorrect: false
+          }
+        ],
+        correctSummary: "الإجابة الصحيحة: (ب) — أطفئ الأضواء والمكيف وأضع العلبة في السلة.",
+        explanation: "الحفاظ على موارد الجامعة ونظافتها مسؤولية مشتركة تعكس الوعي البيئي والانتماء المؤسسي."
+      },
+      {
+        number: 2,
+        metric: "2. مقياس الجودة الذاتية (الشخصية)",
+        question: "لديك محاضرة صباحية، وعلمتَ أن الدكتور لن يأخذ كشف الحضور والغياب اليوم.. ما هو قرارك؟",
+        options: [
+          {
+            key: "أ",
+            text: "أغيب عن المحاضرة أو أتأخر عنها ما دام الغياب غير محسوب.",
+            isCorrect: false
+          },
+          {
+            key: "ب",
+            text: "ألتزم بالحضور في الوقت المحدد كالعادة؛ لأن انضباطي نابع من جودتي الشخصية وليس خوفاً من الغياب.",
+            isCorrect: true
+          },
+          {
+            key: "ج",
+            text: "أحضر متأخراً قليلاً المهم أن أكون موجوداً.",
+            isCorrect: false
+          }
+        ],
+        correctSummary: "الإجابة الصحيحة: (ب) — ألتزم بالحضور في الوقت المحدد كالعادة.",
+        explanation: "الجودة الذاتية تعني الالتزام بالانضباط والوقت بدافع ذاتي وقيمي ثابت حتى دون متابعة أو رصد."
+      },
+      {
+        number: 3,
+        metric: "3. مقياس جودة التفاصيل والنظافة",
+        question: "انتهيتَ من شرب القهوة أو العصير في ساحة الجامعة وكانت سلة المهملات ممتلئة، ما هو تصرف \"الجودة\"؟",
+        options: [
+          {
+            key: "أ",
+            text: "أضع الكوب بجانب السلة ليرفعه عامل النظافة لاحقاً.",
+            isCorrect: false
+          },
+          {
+            key: "ب",
+            text: "أتركه على أقرب طاولة أو سور.",
+            isCorrect: false
+          },
+          {
+            key: "ج",
+            text: "أحتفظ به ثوانٍ حتى أجد أقرب سلة فارغة.",
+            isCorrect: true
+          }
+        ],
+        correctSummary: "الإجابة الصحيحة: (ج) — أحتفظ به ثوانٍ حتى أجد أقرب سلة فارغة.",
+        explanation: "الاهتمام بالتفاصيل اليومية الصغيرة يحفظ جمال الساحات الجامعية ويعزز الانضباط السلوكي."
+      },
+      {
+        number: 4,
+        metric: "4. مقياس ثقافة الجودة الشاملة (TQM)",
+        question: "في رأيك، متى تتحقق \"الجودة الحقيقية\" داخل جامعتنا؟",
+        options: [
+          {
+            key: "أ",
+            text: "عندما يقوم عمال النظافة والإدارة بعملهم فقط.",
+            isCorrect: false
+          },
+          {
+            key: "ب",
+            text: "عندما يبدأ كل طالب وموظف بنفسه في الالتزام والنظافة يومياً.",
+            isCorrect: true
+          },
+          {
+            key: "ج",
+            text: "عند وجود عقوبات ومخالفات صارمة فقط.",
+            isCorrect: false
+          }
+        ],
+        correctSummary: "الإجابة الصحيحة: (ب) — عندما يبدأ كل طالب وموظف بنفسه في الالتزام والنظافة يومياً.",
+        explanation: "ثقافة الجودة الشاملة تقوم على مشاركة الجميع ومبادرة كل فرد في الالتزام اليومي المستمر."
+      }
+    ];
+
+    // حالة الجلسة الحالية
+    let currentIndex = 0;
+    let totalScore = 0;
+    let participantName = "";
+    let questionLocked = false;
+    let evaluationLog = [];
+    let audioActive = true;
+    let audioContext = null;
+
+    /**
+     * تهيئة وتشغيل المؤثرات الصوتية عبر Web Audio API
+     */
+    function ensureAudioContext() {
+      if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          audioContext = new AudioCtx();
+        }
+      }
+      if (audioContext && audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+    }
+
+    function toggleAudio() {
+      audioActive = !audioActive;
+      document.getElementById("iconSoundOn").classList.toggle("hidden", !audioActive);
+      document.getElementById("iconSoundOff").classList.toggle("hidden", audioActive);
+      document.getElementById("audioStatusLabel").textContent = audioActive ? "الصوت مفعل" : "الصوت مكتوم";
+
+      if (audioActive) {
+        ensureAudioContext();
+        playTone("select");
+      }
+    }
+
+    function playTone(mode) {
+      if (!audioActive) return;
+      try {
+        ensureAudioContext();
+        if (!audioContext) return;
+
+        const now = audioContext.currentTime;
+
+        if (mode === "select") {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (mode === "right") {
+          const freqs = [523.25, 659.25, 783.99];
+          freqs.forEach((f, idx) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.23);
+          });
+        } else if (mode === "wrong") {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (mode === "complete") {
+          const chord = [523.25, 659.25, 783.99, 1046.5];
+          chord.forEach((f, idx) => {
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = "triangle";
+            const start = now + idx * 0.11;
+            const dur = idx === chord.length - 1 ? 0.45 : 0.2;
+            osc.frequency.setValueAtTime(f, start);
+            gain.gain.setValueAtTime(0.15, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.start(start);
+            osc.stop(start + dur + 0.02);
+          });
+        }
+      } catch (err) {
+        // تجاهل القيود الصوتية للمتصفح دون التأثير على التجربة
+      }
+    }
+
+    /**
+     * بدء التحدي وعرض السؤال الأول
+     */
+    function beginChallenge() {
+      playTone("select");
+      const rawName = document.getElementById("participantNameInput").value.trim();
+      participantName = rawName || "مشارك في تحدي الجودة";
+
+      currentIndex = 0;
+      totalScore = 0;
+      evaluationLog = [];
+
+      document.getElementById("currentScoreText").textContent = "0";
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("quizSection").classList.remove("hidden");
+
+      renderCurrentQuestion();
+    }
+
+    /**
+     * عرض السؤال الحالي وخياراته
+     */
+    function renderCurrentQuestion() {
+      questionLocked = false;
+      const item = qualityQuestions[currentIndex];
+
+      document.getElementById("stepBadge").textContent = `السؤال ${currentIndex + 1} من ${qualityQuestions.length}`;
+      const progressPct = ((currentIndex + 1) / qualityQuestions.length) * 100;
+      document.getElementById("progressBarFill").style.width = `${progressPct}%`;
+
+      const qBlock = document.getElementById("questionBlock");
+      qBlock.classList.remove("animate-structured");
+      void qBlock.offsetWidth;
+      qBlock.classList.add("animate-structured");
+
+      document.getElementById("metricLabel").textContent = item.metric;
+      document.getElementById("questionPrompt").textContent = item.question;
+
+      document.getElementById("feedbackPanel").classList.add("hidden");
+      document.getElementById("nextActionRow").classList.add("hidden");
+
+      const container = document.getElementById("choicesContainer");
+      container.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn w-full text-right p-4 sm:p-5 flex items-start sm:items-center gap-3.5 sm:gap-4 cursor-pointer";
+        btn.onclick = () => handleChoiceSelection(idx);
+
+        btn.innerHTML = `
+          <span class="choice-key w-9 h-9 sm:w-10 sm:h-10 rounded-acad-sm bg-navyDeep border border-goldWarm/50 text-goldBright font-black text-base sm:text-lg flex items-center justify-center flex-shrink-0">
+            ${opt.key}
+          </span>
+          <span class="text-whitePure text-sm sm:text-lg font-bold leading-snug flex-grow">
+            ${opt.text}
+          </span>
+          <span class="choice-tag text-xs sm:text-sm font-black px-2.5 py-1 rounded-acad-sm hidden flex-shrink-0"></span>
+        `;
+
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * معالجة اختيار إجابة وتقديم التغذية الراجعة الفورية
+     */
+    function handleChoiceSelection(chosenIdx) {
+      if (questionLocked) return;
+      questionLocked = true;
+
+      const item = qualityQuestions[currentIndex];
+      const chosenOption = item.options[chosenIdx];
+      const earnedCorrectly = chosenOption.isCorrect;
+
+      if (earnedCorrectly) {
+        totalScore += 25;
+        document.getElementById("currentScoreText").textContent = totalScore;
+        showPointsIncrement();
+        playTone("right");
+      } else {
+        playTone("wrong");
+      }
+
+      evaluationLog.push({
+        metric: item.metric,
+        chosenKey: chosenOption.key,
+        chosenText: chosenOption.text,
+        isCorrect: earnedCorrectly,
+        pointsEarned: earnedCorrectly ? 25 : 0,
+        correctSummary: item.correctSummary
+      });
+
+      const buttons = document.querySelectorAll("#choicesContainer .choice-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer");
+        const opt = item.options[idx];
+        const keyBadge = btn.querySelector(".choice-key");
+        const tagEl = btn.querySelector(".choice-tag");
+
+        if (opt.isCorrect) {
+          btn.classList.add("choice-correct");
+          keyBadge.className = "choice-key w-9 h-9 sm:w-10 sm:h-10 rounded-acad-sm bg-emerald-400 text-navyDeep font-black text-base sm:text-lg flex items-center justify-center flex-shrink-0";
+          tagEl.textContent = "صحيحة";
+          tagEl.className = "choice-tag text-xs sm:text-sm font-black px-2.5 py-1 rounded-acad-sm bg-emerald-400/20 text-emerald-300 border border-emerald-400/50 flex-shrink-0";
+        } else if (idx === chosenIdx && !opt.isCorrect) {
+          btn.classList.add("choice-wrong");
+          keyBadge.className = "choice-key w-9 h-9 sm:w-10 sm:h-10 rounded-acad-sm bg-red-500 text-white font-black text-base sm:text-lg flex items-center justify-center flex-shrink-0";
+          tagEl.textContent = "اختيارك";
+          tagEl.className = "choice-tag text-xs sm:text-sm font-black px-2.5 py-1 rounded-acad-sm bg-red-500/20 text-red-300 border border-red-400/50 flex-shrink-0";
+        } else {
+          btn.classList.add("choice-muted");
+        }
+      });
+
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      const feedbackHeading = document.getElementById("feedbackHeading");
+      const feedbackDetail = document.getElementById("feedbackDetail");
+
+      feedbackPanel.classList.remove("hidden", "bg-emerald-950/70", "border-emerald-400/60", "bg-red-950/70", "border-red-400/60");
+
+      if (earnedCorrectly) {
+        feedbackPanel.classList.add("bg-emerald-950/70", "border-emerald-400/60");
+        feedbackHeading.textContent = "إجابة صحيحة (+25 نقطة)";
+        feedbackHeading.className = "font-black text-base sm:text-lg mb-1.5 text-emerald-300";
+        feedbackDetail.textContent = `${item.correctSummary} — ${item.explanation}`;
+      } else {
+        feedbackPanel.classList.add("bg-red-950/70", "border-red-400/60");
+        feedbackHeading.textContent = "إجابة غير مطابقة لمعيار الجودة (0 نقطة)";
+        feedbackHeading.className = "font-black text-base sm:text-lg mb-1.5 text-red-300";
+        feedbackDetail.textContent = `${item.correctSummary} — ${item.explanation}`;
+      }
+
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      nextBtn.textContent = currentIndex === qualityQuestions.length - 1 ? "عرض النتيجة النهائية" : "السؤال التالي";
+      document.getElementById("nextActionRow").classList.remove("hidden");
+    }
+
+    /**
+     * إظهار مؤشر +25 نقطة عند الإجابة الصحيحة
+     */
+    function showPointsIncrement() {
+      const host = document.getElementById("pointsPopupHost");
+      const badge = document.createElement("span");
+      badge.textContent = "+25";
+      badge.className = "points-delta inline-block text-emerald-300 font-black text-base sm:text-lg";
+      host.appendChild(badge);
+      setTimeout(() => badge.remove(), 950);
+    }
+
+    /**
+     * الانتقال للسؤال التالي أو شاشة النتيجة
+     */
+    function goToNextStep() {
+      playTone("select");
+      if (currentIndex < qualityQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        renderFinalResult();
+      }
+    }
+
+    /**
+     * عرض شاشة النتيجة النهائية وتفصيل كل مقياس
+     */
+    function renderFinalResult() {
+      playTone("complete");
+
+      document.getElementById("quizSection").classList.add("hidden");
+      document.getElementById("resultSection").classList.remove("hidden");
+
+      document.getElementById("displayParticipantName").textContent = participantName;
+      document.getElementById("finalPointsValue").textContent = totalScore;
+      document.getElementById("finalPercentageValue").textContent = `${totalScore}%`;
+
+      const rankTitleEl = document.getElementById("earnedRankTitle");
+      const rankMsgEl = document.getElementById("earnedRankMessage");
+      const msgBox = document.getElementById("rankMessageBox");
+
+      msgBox.classList.remove("border-r-goldWarm", "border-r-emerald-400", "border-r-amber-400");
+
+      if (totalScore === 100) {
+        rankTitleEl.textContent = "سفير الجودة في الجامعة";
+        rankMsgEl.textContent = "تهانينا! حققت النتيجة الكاملة (100% — 100 نقطة) في جميع مقاييس الجودة الأربعة، وتجسد سلوكاً نموذجياً في الحرم الجامعي.";
+        msgBox.classList.add("border-r-emerald-400");
+      } else if (totalScore === 75) {
+        rankTitleEl.textContent = "جودتك عالية وتقترب من الكمال";
+        rankMsgEl.textContent = "أداء متقدم (75% — 75 نقطة)! لديك وعي والتزام عالٍ بقيم الجودة والمسؤولية الجامعية، وبإمكانك الوصول إلى القمة في المقياس المتبقي.";
+        msgBox.classList.add("border-r-goldWarm");
+      } else {
+        rankTitleEl.textContent = "تحتاج إلى تحديث سريع لنظام الجودة لديك!";
+        rankMsgEl.textContent = `حصلت على (${totalScore}% — ${totalScore} نقطة). راجع الملاحظات أسفل كل مقياس وطبّق سلوكيات الجودة يومياً لتطوير أدائك الجامعي.`;
+        msgBox.classList.add("border-r-amber-400");
+      }
+
+      const listEl = document.getElementById("metricsBreakdownList");
+      listEl.innerHTML = "";
+
+      evaluationLog.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = `p-4 rounded-acad-md border ${
+          entry.isCorrect
+            ? "bg-emerald-950/45 border-emerald-400/50"
+            : "bg-navyPanel border-whiteSoft/20"
+        }`;
+
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-sm sm:text-base font-extrabold text-whitePure">${entry.metric}</span>
+            <span class="text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-acad-sm ${
+              entry.isCorrect
+                ? "bg-emerald-400/20 text-emerald-300 border border-emerald-400/40"
+                : "bg-red-500/20 text-red-300 border border-red-400/40"
+            }">
+              ${entry.isCorrect ? "صحيحة (+25 نقطة)" : "غير صحيحة (0 نقطة)"}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-whiteSoft font-medium">
+            اختيارك: (${entry.chosenKey}) ${entry.chosenText}
+          </p>
+          ${
+            !entry.isCorrect
+              ? `<p class="text-xs sm:text-sm text-goldBright font-bold mt-1">${entry.correctSummary}</p>`
+              : ""
+          }
+        `;
+
+        listEl.appendChild(row);
+      });
+    }
+
+    /**
+     * إعادة التحدي من البداية
+     */
+    function restartChallenge() {
+      playTone("select");
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("quizSection").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
